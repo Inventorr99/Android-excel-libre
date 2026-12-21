@@ -20,13 +20,21 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - uses: android-actions/setup-android@v3
+
       - name: Prepare web assets and Capacitor
         run: |
           mkdir -p www
           cp index.html manifest.json sw.js www/
           npm init -y
-          npm install @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8
-          npx cap init "Writer" "com.inventorr99.writer" --web-dir=www
+          npm install @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.inventorr99.writer",
+            "appName": "Writer",
+            "webDir": "www"
+          }
+          EOF
           npx cap add android
 
       - name: Build Debug APK
